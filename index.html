@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinese Flashcards</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            background-color: #121212;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            width: 100vw;
+            min-height: 100vh;
+        }
+        .tile {
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 10px;
+            background-color: #2c3e50; /* Единый цвет для всех карточек */
+        }
+        .hanzi {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            display: block;
+        }
+        .info {
+            font-size: 0.9rem;
+            color: #fff;
+            opacity: 0; /* Скрыто по умолчанию */
+            margin-top: 8px;
+            transition: opacity 0.3s ease;
+            line-height: 1.2;
+        }
+        /* Стиль при нажатии (активное состояние) */
+        .tile.active .info {
+            opacity: 1;
+        }
+        .tile.active .hanzi {
+            font-size: 1.4rem; /* Немного уменьшаем иероглиф, чтобы влез перевод */
+        }
+        /* Эффект при наведении */
+        .tile:hover {
+            filter: brightness(1.2);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="grid">
+    </div>
+
+<script>
+const words = [
+    {h: "爱", p: "ài", r: "любить"},
+    {h: "吃", p: "chī", r: "есть, кушать"},
+    {h: "读", p: "dú", r: "читать"},
+    {h: "对不起", p: "duìbuqǐ", r: "извините"},
+    {h: "工作", p: "gōngzuò", r: "работать"},
+    {h: "喝", p: "hē", r: "пить"},
+    {h: "回", p: "huí", r: "возвращаться"},
+    {h: "叫", p: "jiào", r: "звать, называться"},
+    {h: "开", p: "kāi", r: "открывать, водить"},
+    {h: "看", p: "kàn", r: "смотреть, читать"},
+    {h: "看见", p: "kànjiàn", r: "увидеть"},
+    {h: "来", p: "lái", r: "приходить"},
+    {h: "没有", p: "méiyǒu", r: "не иметь"},
+    {h: "买", p: "mǎi", r: "покупать"},
+    {h: "请", p: "qǐng", r: "пожалуйста, приглашать"},
+    {h: "去", p: "qù", r: "идти, ехать"},
+    {h: "认识", p: "rènshi", r: "знать, знакомиться"},
+    {h: "是", p: "shì", r: "быть, являться"},
+    {h: "睡觉", p: "shuìjiào", r: "спать"},
+    {h: "说", p: "shuō", r: "говорить"},
+    {h: "听", p: "tīng", r: "слушать"},
+    {h: "下雨", p: "xiàyǔ", r: "идет дождь"},
+    {h: "写", p: "xiě", r: "писать"},
+    {h: "谢谢", p: "xièxie", r: "спасибо"},
+    {h: "喜欢", p: "xǐhuan", r: "нравиться"},
+    {h: "学习", p: "xuéxí", r: "учиться"},
+    {h: "有", p: "yǒu", r: "иметь"},
+    {h: "再见", p: "zàijiàn", r: "до свидания"},
+    {h: "住", p: "zhù", r: "жить"},
+    {h: "做", p: "zuò", r: "делать"},
+    {h: "坐", p: "zuò", r: "сидеть, ехать"}
+];
+
+const grid = document.getElementById('grid');
+
+words.forEach(word => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.innerHTML = `
+        <span class="hanzi">${word.h}</span>
+        <div class="info">
+            <strong>${word.p}</strong><br>
+            ${word.r}
+        </div>
+    `;
+    
+    tile.addEventListener('click', function() {
+        this.classList.toggle('active');
+    });
+    
+    grid.appendChild(tile);
+});
+</script>
+
+</body>
+</html>
